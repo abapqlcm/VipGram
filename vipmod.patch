@@ -515,7 +515,7 @@ index 640e841..7a7cab0 100644
        },
        "oauth_client": [
 diff --git a/gradle.properties b/gradle.properties
-index a1e3577..f116968 100644
+index a1e3577..2519388 100644
 --- a/gradle.properties
 +++ b/gradle.properties
 @@ -15,7 +15,7 @@
@@ -527,7 +527,14 @@ index a1e3577..f116968 100644
  IS_PRIVATE=false
  RELEASE_KEY_PASSWORD=android
  RELEASE_KEY_ALIAS=androidkey
-@@ -32,3 +32,8 @@ android.r8.optimizedResourceShrinking=true
+@@ -26,9 +26,14 @@ org.gradle.parallel=true
+ org.gradle.configureondemand=false
+ android.useAndroidX=true
+ android.enableJetifier=true
+-android.defaults.buildfeatures.buildconfig=true
++# (removed by VipMod) android.defaults.buildfeatures.buildconfig was removed in AGP 9 — each module sets buildFeatures { buildConfig true } itself
+ android.enableR8.fullMode=true
+ android.r8.optimizedResourceShrinking=true
  android.enableResourceOptimizations=true
  org.gradle.tooling.parallel=true
  android.r8.strictFullModeForKeepRules=false
