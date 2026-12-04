@@ -14,7 +14,7 @@ index 2b02116..3f74d79 100644
                  reconnectTimer->start();
              }
 diff --git a/TMessagesProj/jni/tgnet/ConnectionsManager.cpp b/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
-index dc36ee5..76b9fd3 100644
+index 4fb3178..9b85d02 100644
 --- a/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
 +++ b/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
 @@ -328,7 +328,7 @@ void ConnectionsManager::select() {
@@ -121,10 +121,10 @@ index fd34ede..ae09b4a 100644
                  uploadConnectionsCount = AccountInstance.getInstance(currentAccount).getUserConfig().isPremium() ? ConnectionsManager.UploadConnectionsCountPremium : 4;
  
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-index 8b4d5b3..6561549 100644
+index 1079857..aee44ce 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
-@@ -4729,6 +4729,13 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -4733,6 +4733,13 @@ public class MessagesController extends BaseController implements NotificationCe
          if (user == null) {
              return false;
          }
@@ -138,7 +138,7 @@ index 8b4d5b3..6561549 100644
          fromCache = fromCache && user.id / 1000 != 333 && user.id != 777000;
          TLRPC.User oldUser = users.get(user.id);
          if (oldUser == user && !force) {
-@@ -8981,7 +8988,8 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -8985,7 +8992,8 @@ public class MessagesController extends BaseController implements NotificationCe
                          }
                      }
                  }
@@ -148,7 +148,7 @@ index 8b4d5b3..6561549 100644
                  if (res.proxy) {
                      promoDialogType = PROMO_TYPE_PROXY;
                  } else if (!TextUtils.isEmpty(res.psa_type)) {
-@@ -12490,6 +12498,11 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -12502,6 +12510,11 @@ public class MessagesController extends BaseController implements NotificationCe
          if (messageObject.scheduled) {
              return;
          }
@@ -160,7 +160,7 @@ index 8b4d5b3..6561549 100644
          ArrayList<Integer> arrayList = new ArrayList<>();
          if (messageObject.messageOwner.mentioned) {
              getMessagesStorage().markMentionMessageAsRead(-messageObject.messageOwner.peer_id.channel_id, messageObject.getId(), messageObject.getDialogId());
-@@ -16962,6 +16975,10 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -16974,6 +16987,10 @@ public class MessagesController extends BaseController implements NotificationCe
                  dialogs_read_outbox_max.put(dialogId, Math.max(value, update.max_id));
              } else if (baseUpdate instanceof TL_update.TL_updateDeleteMessages) {
                  TL_update.TL_updateDeleteMessages update = (TL_update.TL_updateDeleteMessages) baseUpdate;
@@ -171,7 +171,7 @@ index 8b4d5b3..6561549 100644
                  if (deletedMessages == null) {
                      deletedMessages = new LongSparseArray<>();
                  }
-@@ -17489,6 +17506,10 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -17501,6 +17518,10 @@ public class MessagesController extends BaseController implements NotificationCe
                  dialogs_read_outbox_max.put(dialogId, Math.max(value, update.max_id));
              } else if (baseUpdate instanceof TL_update.TL_updateDeleteChannelMessages) {
                  TL_update.TL_updateDeleteChannelMessages update = (TL_update.TL_updateDeleteChannelMessages) baseUpdate;
@@ -182,7 +182,7 @@ index 8b4d5b3..6561549 100644
                  if (BuildVars.LOGS_ENABLED) {
                      FileLog.d(baseUpdate + " channelId = " + update.channel_id);
                  }
-@@ -19297,7 +19318,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -19309,7 +19330,7 @@ public class MessagesController extends BaseController implements NotificationCe
                      getNotificationCenter().postNotificationName(NotificationCenter.messagesReadContent, key, value);
                  }
              }
@@ -191,7 +191,7 @@ index 8b4d5b3..6561549 100644
                  for (int a = 0, size = deletedMessagesFinal.size(); a < size; a++) {
                      long dialogId = deletedMessagesFinal.keyAt(a);
                      ArrayList<Integer> arrayList = deletedMessagesFinal.valueAt(a);
-@@ -19417,7 +19438,7 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -19429,7 +19450,7 @@ public class MessagesController extends BaseController implements NotificationCe
                  getMessagesStorage().markMessagesContentAsRead(key, arrayList, currentTime2, markContentAsReadMessagesDate);
              }
          }
@@ -200,7 +200,7 @@ index 8b4d5b3..6561549 100644
              for (int a = 0, size = deletedMessages.size(); a < size; a++) {
                  long key = deletedMessages.keyAt(a);
                  ArrayList<Integer> arrayList = deletedMessages.valueAt(a);
-@@ -19820,6 +19841,10 @@ public class MessagesController extends BaseController implements NotificationCe
+@@ -19832,6 +19853,10 @@ public class MessagesController extends BaseController implements NotificationCe
      }
  
      public SponsoredMessagesInfo getSponsoredMessages(long dialogId) {
@@ -226,10 +226,10 @@ index 3abf799..092ebce 100644
  
      public Long getEmojiStatus() {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-index 33cc74b..f69686f 100644
+index 771e289..5c85b0d 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -8849,8 +8849,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -8862,8 +8862,7 @@ public class ChatActivity extends BaseFragment implements
          chatScrollHelper.setAnimationCallback(chatScrollHelperCallback);
  
          flagSecure = new FlagSecureReason(getParentActivity().getWindow(), () ->
@@ -239,7 +239,7 @@ index 33cc74b..f69686f 100644
          );
  
          if (oldMessage != null) {
-@@ -16428,6 +16427,10 @@ public class ChatActivity extends BaseFragment implements
+@@ -16441,6 +16440,10 @@ public class ChatActivity extends BaseFragment implements
      }
  
      private Runnable sendSecretMessageRead(MessageObject messageObject, boolean readNow) {
@@ -359,7 +359,7 @@ index 3e0b6b5..e7f4ab9 100644
              saveCache();
              TL_stories.TL_stories_incrementStoryViews req = new TL_stories.TL_stories_incrementStoryViews();
 diff --git a/TMessagesProj/src/main/res/values/strings.xml b/TMessagesProj/src/main/res/values/strings.xml
-index b587277..60d1160 100644
+index 9f392de..5266743 100644
 --- a/TMessagesProj/src/main/res/values/strings.xml
 +++ b/TMessagesProj/src/main/res/values/strings.xml
 @@ -1,6 +1,6 @@
@@ -443,13 +443,13 @@ index 640e841..d03e92e 100644
        },
        "oauth_client": [
 diff --git a/gradle.properties b/gradle.properties
-index e890434..cd2addd 100644
+index 342cd5f..bdb6b8a 100644
 --- a/gradle.properties
 +++ b/gradle.properties
 @@ -15,7 +15,7 @@
  #Sat Mar 12 05:53:50 MSK 2016
- APP_VERSION_CODE=7403
- APP_VERSION_NAME=13.4.3
+ APP_VERSION_CODE=7407
+ APP_VERSION_NAME=13.4.4
 -APP_PACKAGE=org.telegram.messenger
 +APP_PACKAGE=com.vipgram.rez
  IS_PRIVATE=false
