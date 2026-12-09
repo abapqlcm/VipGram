@@ -6,7 +6,6 @@ on:
     branches: [ main ]
     paths:
       - 'vipmod.patch'
-      - '.github/workflows/build.yml'
 
 jobs:
   build:
@@ -105,12 +104,21 @@ jobs:
           TAG="v${VERSION}-${CODE}"
           # Release asset is named after the version instead of the raw
           # gradle module output name.
-          cp apks/*.apk "apks/VipGram ${VERSION}.apk"
+          APK="apks/VipGram ${VERSION}.apk"
+          cp apks/*.apk "$APK"
           # gh exists on ubuntu-latest runners.
-          for apk in "apks/VipGram "*.apk; do
-            gh release create "$TAG" "$apk" \
+          # Re-runs of an already-published version (manual dispatch, an
+          # edited workflow) must update the existing release, not fail
+          # on its tag.
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "Release $TAG already exists — replacing asset"
+            gh release upload "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --clobber
+            # migrate pre-rename releases: drop the legacy app.apk asset
+            gh release delete-asset "$TAG" app.apk --repo "$GITHUB_REPOSITORY" --yes || true
+          else
+            gh release create "$TAG" "$APK" \
               --repo "$GITHUB_REPOSITORY" \
               --title "VipGram ${VERSION} (${CODE})" \
               --notes "Auto-built from upstream Telegram ${VERSION} (${CODE})." \
-              --generate-notes || true
-          done
+              --generate-notes
+          fi
