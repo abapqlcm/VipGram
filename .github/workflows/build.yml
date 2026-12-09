@@ -103,8 +103,11 @@ jobs:
           VERSION=$(grep -E '^APP_VERSION_NAME=' telegram/gradle.properties | cut -d= -f2)
           CODE=$(grep -E '^APP_VERSION_CODE=' telegram/gradle.properties | cut -d= -f2)
           TAG="v${VERSION}-${CODE}"
+          # Release asset is named after the version instead of the raw
+          # gradle module output name.
+          cp apks/*.apk "apks/VipGram ${VERSION}.apk"
           # gh exists on ubuntu-latest runners.
-          for apk in apks/*.apk; do
+          for apk in "apks/VipGram "*.apk; do
             gh release create "$TAG" "$apk" \
               --repo "$GITHUB_REPOSITORY" \
               --title "VipGram ${VERSION} (${CODE})" \
